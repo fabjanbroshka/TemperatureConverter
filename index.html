@@ -6,87 +6,14 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Temperature Converter</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 40px;
-            display: flex;
-            justify-content: center;
-        }
-
-        section {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            width: 300px;
-        }
-
-        div {
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        input {
-            padding: 8px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #007BFF;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <section>
-        <div><label>Celsius</label><input type="number" id="Celsius" placeholder="Enter Temperature"></div>
-        <div><label>Fahrenheit</label><input type="number" id="Fahrenheit" placeholder="Enter Temperature"></div>
-        <div><label>Kelvin</label><input type="number" id="Kelvin" placeholder="Enter Temperature"></div>
+        <div><label>Celsius</label><label for="Celsius"></label><input type="number" id="Celsius" placeholder="Enter Temperature"></div>
+        <div><label>Fahrenheit</label><label for="Fahrenheit"></label><input type="number" id="Fahrenheit" placeholder="Enter Temperature"></div>
+        <div><label>Kelvin</label><label for="Kelvin"></label><input type="number" id="Kelvin" placeholder="Enter Temperature"></div>
     </section>
-<script>
-    let Celsius = document.getElementById('Celsius');
-    let Fahrenheit = document.getElementById('Fahrenheit');
-    let Kelvin = document.getElementById('Kelvin');
-
-    Celsius.addEventListener('input', function (){
-        if(Celsius.value !== null ){
-            Fahrenheit.value = (Number(Celsius.value) + Number(32)).toFixed(2);
-            Kelvin.value = (Number(Celsius.value) + Number(273.15)).toFixed(2);
-
-        } else {
-            alert('tygg')
-        }
-
-    });
-
-    Fahrenheit.addEventListener('input', function (){
-        if (Fahrenheit.value !== null){
-            Celsius.value = (Number(Fahrenheit.value -Number(32)) * Number(5/9)).toFixed(2);
-            Kelvin.value = (Number(Fahrenheit.value - Number(32)) * Number(5/9) + Number(273.15)).toFixed(2);
-        } else {
-            alert('')
-        }
-    });
-
-    Kelvin.addEventListener('input', function (){
-        if (Kelvin.value !== null){
-            Celsius.value = ((Number(Kelvin.value) - Number(273.15)).toFixed(2));
-            Fahrenheit.value = (Number(Kelvin.value - Number(273.15)) * Number(9/5) + Number(32)).toFixed(2);
-        } else {
-            alert('')
-        }
-    });
-</script>
+<script src="script.js"></script>
 </body>
-
 </html>
